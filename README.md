@@ -295,7 +295,7 @@ bash verify_copy.sh /path/to/original /path/to/copy
 ## 链接
 
 - 本仓库：https://github.com/CiTY-GO/llmrec
-- PyTorch：https://pytorch.org
-- scikit-learn（RQ-VAE 的 KMeans 初始化用）：https://scikit-learn.org
+- PyTorch：https://github.com/pytorch/pytorch
+- scikit-learn（RQ-VAE 的 KMeans 初始化用）：https://github.com/scikit-learn/scikit-learn
 
 有问题或想一起做语义 ID 生成这部分，欢迎提 issue。

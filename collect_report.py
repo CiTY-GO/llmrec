@@ -64,6 +64,8 @@ def main():
         L.append(f"### `{name}`")
         L.append("")
         cfg = d.get("config") or {}
+        ts = d.get("test_sampled") or {}
+        tf = d.get("test_full") or {}
         L.append(f"- 结构：{cfg.get('num_blocks')} 层 {cfg.get('num_heads')} 头，"
                  f"hidden={cfg.get('hidden_units')}，norm={cfg.get('norm_type')}，"
                  f"dropout={cfg.get('dropout_rate')}")
@@ -77,8 +79,8 @@ def main():
                      f"test={split.get('n_test')}，验证边界={split.get('t_valid_boundary')}，"
                      f"测试边界={split.get('t_test_boundary')}")
         L.append(f"- 最佳轮：{d.get('best_epoch')}")
-        L.append(f"- 采样口径：{fmt(d.get('test_sampled'))}，中位排名={d.get('test_sampled', {}).get('median_rank')}")
-        L.append(f"- 全库口径：{fmt(d.get('test_full'))}，中位排名={d.get('test_full', {}).get('median_rank')}")
+        L.append(f"- 采样口径：{fmt(ts)}，中位排名={ts.get('median_rank')}")
+        L.append(f"- 全库口径：{fmt(tf)}，中位排名={tf.get('median_rank')}")
         L.append(f"- 权重：`{d.get('weights')}`")
         L.append(f"- 日志：`{d.get('log')}`")
         L.append("")
