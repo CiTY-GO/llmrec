@@ -299,3 +299,8 @@ bash verify_copy.sh /path/to/original /path/to/copy
 - scikit-learn（RQ-VAE 的 KMeans 初始化用）：https://github.com/scikit-learn/scikit-learn
 
 有问题或想一起做语义 ID 生成这部分，欢迎提 issue。
+---
+
+## 官方基线对照
+
+- 官方 `baseline_2025` 在 TencentGR-1M 上的实跑记录（三段迁移、OOM 复盘、`feat2emb` 等价性、并列与 NaN 的评测坑、泄漏核查）：[`docs/NOTES_official_1m.md`](docs/NOTES_official_1m.md)
