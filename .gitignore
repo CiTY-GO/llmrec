@@ -1,0 +1,94 @@
+# ============================================================
+# LLMRec —— 只放代码。数据、特征、权重、日志一律不进版本库。
+# ============================================================
+
+# ---------- 数据集 / 特征 / 索引 ----------
+data/
+datasets/
+TencentGR_1k/
+TencentGR*/
+creative_emb/
+*.jsonl
+*.pkl
+*.pickle
+*.fbin
+*.u64bin
+*.bin
+*.npy
+*.npz
+*.parquet
+*.feather
+*.csv
+*.tsv
+predict_*
+indexer.*
+
+# ---------- 模型权重 / 检查点 / 训练产物 ----------
+output/
+output_v2/
+outputs/
+runs/
+rqvae/
+checkpoints/
+ckpt/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.gguf
+*.h5
+*.model
+
+# ---------- 日志 / 事件 / 报告 ----------
+*.log
+*.log.*
+logs/
+tf_events/
+events.out.tfevents.*
+REPORT.md
+COMMANDS.md
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+env/
+ENV/
+.env
+.env.*
+.python-version
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+
+# ---------- 编辑器 / 系统 ----------
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- 备份 / 补丁残留 ----------
+*.bak
+*.backup
+*.orig
+*.rej
+*~
+*.tmp
+
+# ---------- 凭据 / 密钥（任何情况下都不要提交） ----------
+*.pem
+*.key
+*.crt
+*.p12
+id_rsa*
+id_ed25519*
+.secrets*
+credentials*
+*.token
+token.txt
