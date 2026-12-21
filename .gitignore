@@ -73,6 +73,10 @@ dist/
 Thumbs.db
 desktop.ini
 
+# ---------- Obsidian（vault 指到 docs/reading/ 后自动生成，不发布） ----------
+.obsidian/
+.trash/
+
 # ---------- 备份 / 补丁残留 ----------
 *.bak
 *.backup
@@ -95,5 +99,7 @@ token.txt
 
 # ---------- 学习网站（VitePress） ----------
 node_modules/
+.npm-cache/
 docs/.vitepress/dist/
 docs/.vitepress/cache/
+.build-tmp/

@@ -34,6 +34,9 @@ export default defineConfig({
   outDir: 'docs/.vitepress/dist',
   cacheDir: 'docs/.vitepress/cache',
 
+  // 阅读笔记的模板用 Obsidian 新建笔记，不发布成页面（`_` 开头在 VitePress 里不是约定，必须显式排除）
+  srcExclude: ['**/_TEMPLATE.md'],
+
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/llmrec/favicon.svg' }]],
 
   markdown: {
@@ -45,6 +48,7 @@ export default defineConfig({
   themeConfig: {
     nav: [
       { text: '学习路径', link: '/guide/00-roadmap' },
+      { text: '阅读笔记', link: '/reading/' },
       {
         text: '实验记录',
         items: [
@@ -58,6 +62,7 @@ export default defineConfig({
         text: '参考',
         items: [
           { text: '外部资源导读', link: '/reference/external' },
+          { text: '怎么记笔记', link: '/reference/note-workflow' },
           { text: '术语表', link: '/reference/glossary' },
           { text: '常用命令速查', link: '/reference/commands' },
         ],
@@ -65,6 +70,37 @@ export default defineConfig({
     ],
 
     sidebar: {
+      '/reading/': [
+        {
+          text: '阅读笔记',
+          items: [
+            { text: '说明与列表', link: '/reading/' },
+            {
+              text: '2026-12-21 · 小麦书第 4 章：物品 Token 化',
+              link: '/reading/2026-12-21-xiaomaishu-ch4',
+            },
+          ],
+        },
+        {
+          text: '怎么记笔记',
+          items: [{ text: 'Obsidian + 发布流程', link: '/reference/note-workflow' }],
+        },
+        {
+          text: '相关章节',
+          items: [
+            { text: '02 · 语义 ID 与 RQ-VAE', link: '/guide/02-semantic-id' },
+            { text: '10 · 模型解剖', link: '/guide/10-model-anatomy' },
+          ],
+        },
+        {
+          text: '参考',
+          items: [
+            { text: '外部资源导读', link: '/reference/external' },
+            { text: '术语表', link: '/reference/glossary' },
+            { text: '常用命令速查', link: '/reference/commands' },
+          ],
+        },
+      ],
       '/guide/': [
         {
           text: '学习路径',
@@ -86,6 +122,7 @@ export default defineConfig({
           text: '参考',
           items: [
             { text: '外部资源导读', link: '/reference/external' },
+            { text: '怎么记笔记', link: '/reference/note-workflow' },
             { text: '术语表', link: '/reference/glossary' },
             { text: '常用命令速查', link: '/reference/commands' },
           ],
@@ -111,6 +148,7 @@ export default defineConfig({
           text: '参考',
           items: [
             { text: '外部资源导读', link: '/reference/external' },
+            { text: '怎么记笔记', link: '/reference/note-workflow' },
             { text: '术语表', link: '/reference/glossary' },
             { text: '常用命令速查', link: '/reference/commands' },
           ],
@@ -121,6 +159,7 @@ export default defineConfig({
           text: '参考',
           items: [
             { text: '外部资源导读', link: '/reference/external' },
+            { text: '怎么记笔记', link: '/reference/note-workflow' },
             { text: '术语表', link: '/reference/glossary' },
             { text: '常用命令速查', link: '/reference/commands' },
           ],
@@ -129,6 +168,7 @@ export default defineConfig({
           text: '学习路径',
           items: [
             { text: '00 · 学习路线图', link: '/guide/00-roadmap' },
+            { text: '阅读笔记', link: '/reading/' },
             { text: '08 · 实验结果与水位', link: '/guide/08-results' },
             { text: '09 · 下一步与论文', link: '/guide/09-next-steps' },
           ],

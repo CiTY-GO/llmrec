@@ -18,6 +18,10 @@ features:
     details: 10 章，但只写这个仓库用得上的部分：分母口径、实现边界、真跑出来的坑。
     link: /guide/00-roadmap
     linkText: 进入路径
+  - title: 阅读笔记
+    details: 读书、读论文时自己写的笔记。每篇只留三段：讲了什么、拿走的三点、没看懂或想验证的——最后一段最重要。
+    link: /reading/
+    linkText: 看笔记
   - title: 实验结果
     details: 20 轮 × 双口径的交互曲线（含 ep10 续训分界）、test 最佳轮、10 轮 vs 20 轮对照、与公开水位的距离，以及为什么 strict 的上限就是覆盖率。
     link: /guide/08-results
@@ -69,6 +73,7 @@ features:
 - **第一次来**：读 [00 学习路线图](/guide/00-roadmap)，按四阶段走，每章末尾的验收清单能自查。
 - **只想看数字**：[08 实验结果与水位](/guide/08-results) —— 记得先看口径，strict 与 pool_only 不是同一件事。
 - **想补理论**：[外部资源导读](/reference/external) —— 小麦书、torch-rechub、官方论文/数据集卡、baseline 仓库，按顺序排好了。
+- **想看读过的书和论文**：[阅读笔记](/reading/) —— 每篇只留三段，重点在「没看懂或想验证的」。
 - **卡在某个 bug 上**：[07 排查手册](/guide/07-debug-playbook) 的五个坑几乎覆盖了「指标看起来还行但其实什么都没学到」的全部常见原因。
 - **要复现**：[常用命令速查](/reference/commands)。
 
