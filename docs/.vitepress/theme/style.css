@@ -264,6 +264,13 @@
   color: var(--vp-c-text-1);
 }
 
+.m3d-hint {
+  margin: -2px 0 9px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--vp-c-text-2);
+}
+
 .m3d-stage {
   position: relative;
   width: 100%;

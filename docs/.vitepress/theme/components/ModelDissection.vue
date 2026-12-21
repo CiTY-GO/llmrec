@@ -30,7 +30,9 @@ const rootEl = ref(null)
 const stageEl = ref(null)
 const canvasHostEl = ref(null)
 const explodePct = ref(60)
-const ratioMode = ref('real')
+// 首屏默认对数比例：真实比例只留一根柱子和几条发丝线，第一眼看不到「层怎么串」。
+// 真实比例仍是一键可切回的真相视图。
+const ratioMode = ref('log')
 const webglAvailable = ref(null)
 const ready = ref(false)
 const hovered = ref(null)
@@ -68,6 +70,8 @@ const LOG_SCALE = 2.5
 const FOV = 38
 const ARROW_LEN = 5.4
 const LABEL_X = 16
+/** 真实比例下这四层的标签静态隐藏，只在悬停/点击浮层里出现，避免叠在一起。 */
+const THIN_LABEL_KEYS = new Set(['gather', 'matmul', 'transformer', 'norm'])
 
 const LAYER_INFO = new Map(
   LAYERS.map((l) => [
@@ -155,6 +159,8 @@ let pickables = []
 const layerRuntime = []
 
 let easedExplode = 0.6
+let introActive = false
+let introStart = 0
 let pointerDown = null
 let hoverObj = null
 
@@ -261,6 +267,23 @@ function makeLabel(text, infoKey, centerX = 0.5) {
   const obj = new CSS2DObject(el)
   obj.center.set(centerX, 0.5)
   return obj
+}
+
+/**
+ * 真实比例下把 gather / matmul / transformer / norm 的常驻标签摘掉：
+ * 这四层在真实比例下薄到不足一像素，标签会挤成一团；它们的数字改由悬停/点击浮层给出。
+ * 对数比例下全部恢复。
+ */
+function syncLayerLabels() {
+  const hideThin = ratioMode.value === 'real'
+  for (const L of layerRuntime) {
+    if (L.noSideLabel) continue
+    const show = !(hideThin && THIN_LABEL_KEYS.has(L.key))
+    L.label.visible = show
+    if (!show && L.label.element && L.label.element.parentNode) {
+      L.label.element.parentNode.removeChild(L.label.element)
+    }
+  }
 }
 
 function buildScene() {
@@ -486,6 +509,7 @@ function buildScene() {
     L.label.position.set(LABEL_X, L.h / 2, 0)
     L.group.add(L.label)
   }
+  syncLayerLabels()
 
   // 共享的边线材质
   edgeMat.opacity = 0.55
@@ -569,6 +593,15 @@ function initScene() {
     resizeObs.observe(stageEl.value)
   }
   fitCamera(true)
+  // 首次进入：1.3s 内从 0 拉到默认 60%，提示「这摞板子可以拆开」；reduced-motion 下直接到终态。
+  introStart = performance.now()
+  if (reducedMotion) {
+    easedExplode = explodePct.value / 100
+    introActive = false
+  } else {
+    easedExplode = 0
+    introActive = true
+  }
   updateAutoRotate()
   lastT = performance.now()
   raf = requestAnimationFrame(tick)
@@ -717,9 +750,18 @@ function onStageLeave() {
 
 function stepLayout(dt) {
   const k = 1 - Math.exp(-7.5 * dt)
-  easedExplode += ((explodePct.value / 100) - easedExplode) * k
-  if (Math.abs(easedExplode - explodePct.value / 100) < 0.0005) {
-    easedExplode = explodePct.value / 100
+  if (introActive) {
+    const t = Math.min(1, (performance.now() - introStart) / 1300)
+    easedExplode = (explodePct.value / 100) * (1 - Math.pow(1 - t, 3))
+    if (t >= 1) {
+      introActive = false
+      easedExplode = explodePct.value / 100
+    }
+  } else {
+    easedExplode += ((explodePct.value / 100) - easedExplode) * k
+    if (Math.abs(easedExplode - explodePct.value / 100) < 0.0005) {
+      easedExplode = explodePct.value / 100
+    }
   }
 
   // 高度缓动
@@ -840,6 +882,7 @@ function setMode(mode) {
       layer.targetH = layerTargetHeight(layer.def, mode)
     }
   }
+  syncLayerLabels()
   fitCamera(false)
   pinnedInfo.value = null
   refreshHighlight()
@@ -848,6 +891,11 @@ function setMode(mode) {
 function onExplodeChange() {
   fitCamera(false)
 }
+
+// 用户一动滑杆就交给滑杆，别让首屏动画抢控制权
+watch(explodePct, () => {
+  introActive = false
+})
 
 function resetView() {
   fitCamera(false)
@@ -990,6 +1038,11 @@ onBeforeUnmount(() => {
 
       <button type="button" class="chart-btn" @click="resetView">重置视角</button>
     </div>
+
+    <p v-if="webglAvailable !== false" class="m3d-hint">
+      真实比例 = 高度等比，embedding 一柱擎天、其余薄如纸（这是 99.9876% 的真相）；
+      对数比例 = 高度取 log，看层怎么串起来。
+    </p>
 
     <div
       ref="stageEl"
