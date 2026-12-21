@@ -4,7 +4,7 @@ layout: home
 hero:
   name: LLMRec 学习站
   text: 从序列召回到语义 ID 生成
-  tagline: 一条能按顺序读下去的学习路径，加上可交互的实验结果。内容全部取自 CiTY-GO/llmrec 的 README、docs/NOTES_*.md 与代码本身——每个数字都能指回出处。
+  tagline: 理论去小麦书和 torch-rechub，这里记录 TencentGR-1M 上能复现的实战：五个坑、双口径评测、10–20 轮实测曲线。
   actions:
     - theme: brand
       text: 从路线图开始
@@ -15,7 +15,7 @@ hero:
 
 features:
   - title: 学习路径
-    details: 10 章，从召回/粗排/精排的基础概念，走到 660,000 候选池上的双口径评测；每章都有验收清单。
+    details: 10 章，但只写这个仓库用得上的部分：分母口径、实现边界、真跑出来的坑。
     link: /guide/00-roadmap
     linkText: 进入路径
   - title: 实验结果
@@ -26,7 +26,20 @@ features:
     details: HR@K / NDCG@K / Score / coverage / strict / pool_only / SID / RQ-VAE / InfoNCE / COW 等术语速查。
     link: /reference/glossary
     linkText: 查术语
+  - title: 外部资源导读
+    details: 小麦书、torch-rechub、官方论文与数据集卡、baseline 仓库、GRID、RecBole、ACM 综述——按"先读什么"排序。
+    link: /reference/external
+    linkText: 看资源
 ---
+
+## 本站是什么、不是什么
+
+**是**：一份 TencentGR-1M 的实战复现记录——五个"不报错的坑"、strict / pool_only 双口径、
+10 到 20 轮的实测曲线，每个数字都能指回 `docs/NOTES_*.md` 的具体小节。
+
+**不是**：又一本推荐系统教材。协同过滤推导、Transformer 结构、生成式推荐范式这些内容，
+本站不重写，只在 [01](/guide/01-recsys-101) / [02](/guide/02-semantic-id) 两章里做导读，
+正文交给[外部资源](/reference/external)。
 
 ## 当前进度
 
@@ -53,6 +66,7 @@ features:
 
 - **第一次来**：读 [00 学习路线图](/guide/00-roadmap)，按四阶段走，每章末尾的验收清单能自查。
 - **只想看数字**：[08 实验结果与水位](/guide/08-results) —— 记得先看口径，strict 与 pool_only 不是同一件事。
+- **想补理论**：[外部资源导读](/reference/external) —— 小麦书、torch-rechub、官方论文/数据集卡、baseline 仓库，按顺序排好了。
 - **卡在某个 bug 上**：[07 排查手册](/guide/07-debug-playbook) 的五个坑几乎覆盖了「指标看起来还行但其实什么都没学到」的全部常见原因。
 - **要复现**：[常用命令速查](/reference/commands)。
 

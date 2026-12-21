@@ -57,6 +57,7 @@ export default defineConfig({
       {
         text: '参考',
         items: [
+          { text: '外部资源导读', link: '/reference/external' },
           { text: '术语表', link: '/reference/glossary' },
           { text: '常用命令速查', link: '/reference/commands' },
         ],
@@ -83,6 +84,7 @@ export default defineConfig({
         {
           text: '参考',
           items: [
+            { text: '外部资源导读', link: '/reference/external' },
             { text: '术语表', link: '/reference/glossary' },
             { text: '常用命令速查', link: '/reference/commands' },
           ],
@@ -104,11 +106,20 @@ export default defineConfig({
             { text: 'NOTES_official_1m.md', link: '/NOTES_official_1m' },
           ],
         },
+        {
+          text: '参考',
+          items: [
+            { text: '外部资源导读', link: '/reference/external' },
+            { text: '术语表', link: '/reference/glossary' },
+            { text: '常用命令速查', link: '/reference/commands' },
+          ],
+        },
       ],
       '/reference/': [
         {
           text: '参考',
           items: [
+            { text: '外部资源导读', link: '/reference/external' },
             { text: '术语表', link: '/reference/glossary' },
             { text: '常用命令速查', link: '/reference/commands' },
           ],

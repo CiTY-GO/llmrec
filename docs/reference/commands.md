@@ -42,7 +42,7 @@ npm run docs:preview   # 用本地静态服务器预览构建结果
 ### 构建耗时
 
 本机（Windows / Node v18.19.1）实测：**约 21–31 s**（端到端墙钟：冷启动 30.9 s，
-文件系统已热时 25 s 左右；VitePress 自报 27.3 s / 21.3 s。18 个页面，无缓存直跑）。
+文件系统已热时 25 s 左右；VitePress 自报 27.3 s / 21.3 s。19 个页面，无缓存直跑）。
 
 想复现计时：
 
@@ -61,6 +61,7 @@ VitePress 只从**命令的 root**（也就是仓库根）下的 `.vitepress/con
 - 配置文件：`docs/.vitepress/config.mts`（`base: '/llmrec/'`、`srcDir: 'docs'`）
 - 组件：`docs/.vitepress/theme/components/`
 - 图表共用数字：`docs/.vitepress/site-data/metrics.mjs`
+- 外部资源导读：`docs/reference/external.md`（站内唯一允许出现外部链接的页面，且只放链接与判断，不复制正文）
 - 产物：`docs/.vitepress/dist`；缓存：`docs/.vitepress/cache`
 
 ## 2. 仓库 Python 侧
