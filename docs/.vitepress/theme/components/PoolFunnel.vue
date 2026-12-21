@@ -1,4 +1,4 @@
-<script setup>
+﻿<script setup>
 /**
  * 候选池漏斗：660,000 → warm / cold → test 用户 → 池内用户。
  *
@@ -8,7 +8,7 @@
  */
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useData } from 'vitepress'
-import { COVERAGE, POOL, SPLIT } from '../../data/metrics.mjs'
+import { COVERAGE, POOL, SPLIT } from '../../site-data/metrics.mjs'
 import { echarts, PALETTE } from './chartBase.mjs'
 
 const { isDark } = useData()

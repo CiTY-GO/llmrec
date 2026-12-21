@@ -1,13 +1,13 @@
-<script setup>
+﻿<script setup>
 /**
  * 10 轮训练曲线（strict / pool_only 双口径，可切换指标）。
  *
- * 数据：docs/.vitepress/data/metrics.mjs → docs/NOTES_official_1m.md §8.2（valid 口径）
+ * 数据：docs/.vitepress/site-data/metrics.mjs → docs/NOTES_official_1m.md §8.2（valid 口径）
  * 交互：指标切换、悬停显示数值与 train_loss、跟随暗色主题、宽度自适应。
  */
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useData } from 'vitepress'
-import { EPOCHS } from '../../data/metrics.mjs'
+import { EPOCHS } from '../../site-data/metrics.mjs'
 import { echarts, PALETTE } from './chartBase.mjs'
 
 const { isDark } = useData()

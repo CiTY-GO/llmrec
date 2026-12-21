@@ -1,4 +1,4 @@
-<script setup>
+﻿<script setup>
 /**
  * 口径对照表：点按钮在 strict / pool_only 之间切。
  *
@@ -6,7 +6,7 @@
  * 两个口径用的是**同一次排名结果**，只换分母——所以两组数字的差只来自「库外用户算不算」。
  */
 import { computed, ref } from 'vue'
-import { COVERAGE, TEST } from '../../data/metrics.mjs'
+import { COVERAGE, TEST } from '../../site-data/metrics.mjs'
 
 const caliber = ref('strict')
 
