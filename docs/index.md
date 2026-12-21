@@ -36,6 +36,8 @@ features:
 
 **是**：一份 TencentGR-1M 的实战复现记录——五个"不报错的坑"、strict / pool_only 双口径、
 10 到 20 轮的实测曲线，每个数字都能指回 `docs/NOTES_*.md` 的具体小节。
+另外还有一页[模型解剖](/guide/10-model-anatomy)：把官方 baseline 的 259.7M 个参数拆到每一层，
+看清 99.99% 的参数其实都在 embedding 表里。
 
 **不是**：又一本推荐系统教材。协同过滤推导、Transformer 结构、生成式推荐范式这些内容，
 本站不重写，只在 [01](/guide/01-recsys-101) / [02](/guide/02-semantic-id) 两章里做导读，

@@ -74,6 +74,7 @@ export default defineConfig({
             { text: '02 · 语义 ID 与 RQ-VAE', link: '/guide/02-semantic-id' },
             { text: '03 · 数据集与候选池', link: '/guide/03-dataset' },
             { text: '04 · 基线代码走读', link: '/guide/04-baseline-code' },
+            { text: '10 · 模型解剖（259.7M 参数）', link: '/guide/10-model-anatomy' },
             { text: '05 · 训练：损失与内存', link: '/guide/05-training' },
             { text: '06 · 评测：指标与口径', link: '/guide/06-evaluation' },
             { text: '07 · 排查手册', link: '/guide/07-debug-playbook' },

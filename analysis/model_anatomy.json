@@ -1,0 +1,1855 @@
+{
+ "generated_at": "2026-12-21 11:39:17",
+ "host": "user-Super-Server",
+ "device": "cpu",
+ "cuda_visible_devices": "",
+ "torch_version": "2.13.0+cu129",
+ "python": "3.12.14",
+ "checkpoint": {
+  "path": "/home/ictgpu/chentianyu/TCGR822_a100/runs/full_opt4/ckpt/best.pt",
+  "size_bytes": 1038633137,
+  "size_human": "990.5 MiB（1,038,633,137 字节）",
+  "md5": "5060ba6e0ff72e7e9523079f1bb9e25c",
+  "size_mib": 990.5,
+  "note": "与训练日志一致：259,654,720 × 4 B + 文件头 ≈ 991 MiB；该文件不入库（.gitignore 已忽略 *.pt）"
+ },
+ "notes": [
+  "全程 CUDA_VISIBLE_DEVICES=''；只读 runs/full_opt4/ckpt/best.pt，未触碰 runs/full_opt5 与 GPU1 训练进程",
+  "state_dict 48 个 tensor，模型在 CPU 上严格 load_state_dict 成功（strict=True）",
+  "FlopCounterMode 只统计 matmul/bmm/conv；SDPA 内部两次大矩阵乘记 0，按实测形状公式补齐并标注",
+  "CPU 前向计时与训练进程并发，数值偏保守（更慢）；B=8 与 B=2048 各 3 次",
+  "多模态特征 81 在本仓库实现里恒为零：fill_missing_feat 用 int item_id 查 str 键的 mm_emb_dict，build_feature_tables 注释与之一致；因此 emb_transform.81 实际只输出 bias"
+ ],
+ "state_dict": {
+  "type": "OrderedDict",
+  "num_tensors": 48,
+  "container": "direct state_dict"
+ },
+ "total_params": 259654720,
+ "expected_params": 259700000,
+ "expected_params_note": "训练日志 `模型 参数=259.7M`（code/train_offline.py:610）",
+ "total_params_error_pct": -0.0174,
+ "by_module": [
+  {
+   "name": "item_emb.weight",
+   "shape": [
+    4783155,
+    32
+   ],
+   "numel": 153060960,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "user_emb.weight",
+   "shape": [
+    1001846,
+    32
+   ],
+   "numel": 32059072,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "pos_emb.weight",
+   "shape": [
+    203,
+    32
+   ],
+   "numel": 6496,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "sparse_emb.103.weight",
+   "shape": [
+    87,
+    32
+   ],
+   "numel": 2784,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "sparse_emb.104.weight",
+   "shape": [
+    3,
+    32
+   ],
+   "numel": 96,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "sparse_emb.105.weight",
+   "shape": [
+    8,
+    32
+   ],
+   "numel": 256,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "sparse_emb.109.weight",
+   "shape": [
+    4,
+    32
+   ],
+   "numel": 128,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "sparse_emb.100.weight",
+   "shape": [
+    7,
+    32
+   ],
+   "numel": 224,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "sparse_emb.117.weight",
+   "shape": [
+    498,
+    32
+   ],
+   "numel": 15936,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "sparse_emb.118.weight",
+   "shape": [
+    1427,
+    32
+   ],
+   "numel": 45664,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "sparse_emb.101.weight",
+   "shape": [
+    52,
+    32
+   ],
+   "numel": 1664,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "sparse_emb.102.weight",
+   "shape": [
+    90710,
+    32
+   ],
+   "numel": 2902720,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "sparse_emb.119.weight",
+   "shape": [
+    4192,
+    32
+   ],
+   "numel": 134144,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "sparse_emb.120.weight",
+   "shape": [
+    3393,
+    32
+   ],
+   "numel": 108576,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "sparse_emb.114.weight",
+   "shape": [
+    21,
+    32
+   ],
+   "numel": 672,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "sparse_emb.112.weight",
+   "shape": [
+    31,
+    32
+   ],
+   "numel": 992,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "sparse_emb.121.weight",
+   "shape": [
+    2135892,
+    32
+   ],
+   "numel": 68348544,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "sparse_emb.115.weight",
+   "shape": [
+    692,
+    32
+   ],
+   "numel": 22144,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "sparse_emb.122.weight",
+   "shape": [
+    90920,
+    32
+   ],
+   "numel": 2909440,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "sparse_emb.116.weight",
+   "shape": [
+    19,
+    32
+   ],
+   "numel": 608,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "sparse_emb.106.weight",
+   "shape": [
+    15,
+    32
+   ],
+   "numel": 480,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "sparse_emb.107.weight",
+   "shape": [
+    20,
+    32
+   ],
+   "numel": 640,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "sparse_emb.108.weight",
+   "shape": [
+    5,
+    32
+   ],
+   "numel": 160,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "sparse_emb.110.weight",
+   "shape": [
+    3,
+    32
+   ],
+   "numel": 96,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "emb_transform.81.weight",
+   "shape": [
+    32,
+    32
+   ],
+   "numel": 1024,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "emb_transform.81.bias",
+   "shape": [
+    32
+   ],
+   "numel": 32,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "attention_layernorms.0.weight",
+   "shape": [
+    32
+   ],
+   "numel": 32,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "attention_layernorms.0.bias",
+   "shape": [
+    32
+   ],
+   "numel": 32,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "attention_layers.0.q_linear.weight",
+   "shape": [
+    32,
+    32
+   ],
+   "numel": 1024,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "attention_layers.0.q_linear.bias",
+   "shape": [
+    32
+   ],
+   "numel": 32,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "attention_layers.0.k_linear.weight",
+   "shape": [
+    32,
+    32
+   ],
+   "numel": 1024,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "attention_layers.0.k_linear.bias",
+   "shape": [
+    32
+   ],
+   "numel": 32,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "attention_layers.0.v_linear.weight",
+   "shape": [
+    32,
+    32
+   ],
+   "numel": 1024,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "attention_layers.0.v_linear.bias",
+   "shape": [
+    32
+   ],
+   "numel": 32,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "attention_layers.0.out_linear.weight",
+   "shape": [
+    32,
+    32
+   ],
+   "numel": 1024,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "attention_layers.0.out_linear.bias",
+   "shape": [
+    32
+   ],
+   "numel": 32,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "forward_layernorms.0.weight",
+   "shape": [
+    32
+   ],
+   "numel": 32,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "forward_layernorms.0.bias",
+   "shape": [
+    32
+   ],
+   "numel": 32,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "forward_layers.0.conv1.weight",
+   "shape": [
+    32,
+    32,
+    1
+   ],
+   "numel": 1024,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "forward_layers.0.conv1.bias",
+   "shape": [
+    32
+   ],
+   "numel": 32,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "forward_layers.0.conv2.weight",
+   "shape": [
+    32,
+    32,
+    1
+   ],
+   "numel": 1024,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "forward_layers.0.conv2.bias",
+   "shape": [
+    32
+   ],
+   "numel": 32,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "userdnn.weight",
+   "shape": [
+    32,
+    288
+   ],
+   "numel": 9216,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "userdnn.bias",
+   "shape": [
+    32
+   ],
+   "numel": 32,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "itemdnn.weight",
+   "shape": [
+    32,
+    480
+   ],
+   "numel": 15360,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "itemdnn.bias",
+   "shape": [
+    32
+   ],
+   "numel": 32,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "last_layernorm.weight",
+   "shape": [
+    32
+   ],
+   "numel": 32,
+   "dtype": "torch.float32"
+  },
+  {
+   "name": "last_layernorm.bias",
+   "shape": [
+    32
+   ],
+   "numel": 32,
+   "dtype": "torch.float32"
+  }
+ ],
+ "groups": {
+  "item_emb": {
+   "numel": 153060960,
+   "num_tensors": 1,
+   "modules": [],
+   "pct": 58.947883
+  },
+  "user_emb": {
+   "numel": 32059072,
+   "num_tensors": 1,
+   "modules": [],
+   "pct": 12.346809
+  },
+  "pos_emb": {
+   "numel": 6496,
+   "num_tensors": 1,
+   "modules": [],
+   "pct": 0.002502
+  },
+  "sparse_emb": {
+   "numel": 74495968,
+   "num_tensors": 21,
+   "modules": [],
+   "pct": 28.690396
+  },
+  "emb_transform": {
+   "numel": 1056,
+   "num_tensors": 2,
+   "modules": [
+    {
+     "name": "emb_transform.81.weight",
+     "shape": [
+      32,
+      32
+     ],
+     "numel": 1024
+    },
+    {
+     "name": "emb_transform.81.bias",
+     "shape": [
+      32
+     ],
+     "numel": 32
+    }
+   ],
+   "pct": 0.000407
+  },
+  "norm": {
+   "numel": 192,
+   "num_tensors": 6,
+   "modules": [
+    {
+     "name": "attention_layernorms.0.weight",
+     "shape": [
+      32
+     ],
+     "numel": 32
+    },
+    {
+     "name": "attention_layernorms.0.bias",
+     "shape": [
+      32
+     ],
+     "numel": 32
+    },
+    {
+     "name": "forward_layernorms.0.weight",
+     "shape": [
+      32
+     ],
+     "numel": 32
+    },
+    {
+     "name": "forward_layernorms.0.bias",
+     "shape": [
+      32
+     ],
+     "numel": 32
+    },
+    {
+     "name": "last_layernorm.weight",
+     "shape": [
+      32
+     ],
+     "numel": 32
+    },
+    {
+     "name": "last_layernorm.bias",
+     "shape": [
+      32
+     ],
+     "numel": 32
+    }
+   ],
+   "pct": 7.4e-05
+  },
+  "attention": {
+   "numel": 4224,
+   "num_tensors": 8,
+   "modules": [
+    {
+     "name": "attention_layers.0.q_linear.weight",
+     "shape": [
+      32,
+      32
+     ],
+     "numel": 1024
+    },
+    {
+     "name": "attention_layers.0.q_linear.bias",
+     "shape": [
+      32
+     ],
+     "numel": 32
+    },
+    {
+     "name": "attention_layers.0.k_linear.weight",
+     "shape": [
+      32,
+      32
+     ],
+     "numel": 1024
+    },
+    {
+     "name": "attention_layers.0.k_linear.bias",
+     "shape": [
+      32
+     ],
+     "numel": 32
+    },
+    {
+     "name": "attention_layers.0.v_linear.weight",
+     "shape": [
+      32,
+      32
+     ],
+     "numel": 1024
+    },
+    {
+     "name": "attention_layers.0.v_linear.bias",
+     "shape": [
+      32
+     ],
+     "numel": 32
+    },
+    {
+     "name": "attention_layers.0.out_linear.weight",
+     "shape": [
+      32,
+      32
+     ],
+     "numel": 1024
+    },
+    {
+     "name": "attention_layers.0.out_linear.bias",
+     "shape": [
+      32
+     ],
+     "numel": 32
+    }
+   ],
+   "pct": 0.001627
+  },
+  "ffn": {
+   "numel": 2112,
+   "num_tensors": 4,
+   "modules": [
+    {
+     "name": "forward_layers.0.conv1.weight",
+     "shape": [
+      32,
+      32,
+      1
+     ],
+     "numel": 1024
+    },
+    {
+     "name": "forward_layers.0.conv1.bias",
+     "shape": [
+      32
+     ],
+     "numel": 32
+    },
+    {
+     "name": "forward_layers.0.conv2.weight",
+     "shape": [
+      32,
+      32,
+      1
+     ],
+     "numel": 1024
+    },
+    {
+     "name": "forward_layers.0.conv2.bias",
+     "shape": [
+      32
+     ],
+     "numel": 32
+    }
+   ],
+   "pct": 0.000813
+  },
+  "userdnn": {
+   "numel": 9248,
+   "num_tensors": 2,
+   "modules": [
+    {
+     "name": "userdnn.weight",
+     "shape": [
+      32,
+      288
+     ],
+     "numel": 9216
+    },
+    {
+     "name": "userdnn.bias",
+     "shape": [
+      32
+     ],
+     "numel": 32
+    }
+   ],
+   "pct": 0.003562
+  },
+  "itemdnn": {
+   "numel": 15392,
+   "num_tensors": 2,
+   "modules": [
+    {
+     "name": "itemdnn.weight",
+     "shape": [
+      32,
+      480
+     ],
+     "numel": 15360
+    },
+    {
+     "name": "itemdnn.bias",
+     "shape": [
+      32
+     ],
+     "numel": 32
+    }
+   ],
+   "pct": 0.005928
+  }
+ },
+ "param_split": {
+  "embedding_params": 259622496,
+  "embedding_pct": 99.98759,
+  "matmul_weight_params": 32032,
+  "matmul_weight_pct": 0.012336,
+  "norm_params": 192,
+  "definition": "embedding = item_emb + user_emb + pos_emb + sparse_emb；matmul_weight = itemdnn + userdnn + attention 四个线性层 + FFN 两个 1x1 conv + emb_transform；norm = 所有 LayerNorm"
+ },
+ "config": {
+  "item_num": 4783154,
+  "user_num": 1001845,
+  "hidden_units": 32,
+  "num_blocks": 1,
+  "num_heads": 1,
+  "maxlen": 101,
+  "dropout_rate": 0.2,
+  "norm_first": false,
+  "batch_size": 2048,
+  "mm_emb_id": [
+   "81"
+  ],
+  "feat_types": {
+   "user_sparse": [
+    "103",
+    "104",
+    "105",
+    "109"
+   ],
+   "item_sparse": [
+    "100",
+    "117",
+    "118",
+    "101",
+    "102",
+    "119",
+    "120",
+    "114",
+    "112",
+    "121",
+    "115",
+    "122",
+    "116"
+   ],
+   "item_array": [],
+   "user_array": [
+    "106",
+    "107",
+    "108",
+    "110"
+   ],
+   "item_emb": [
+    "81"
+   ],
+   "user_continual": [],
+   "item_continual": []
+  },
+  "feat_statistics": {
+   "103": 86,
+   "104": 2,
+   "105": 7,
+   "109": 3,
+   "100": 6,
+   "117": 497,
+   "118": 1426,
+   "101": 51,
+   "102": 90709,
+   "119": 4191,
+   "120": 3392,
+   "114": 20,
+   "112": 30,
+   "121": 2135891,
+   "115": 691,
+   "122": 90919,
+   "116": 18,
+   "106": 14,
+   "107": 19,
+   "108": 4,
+   "110": 2
+  },
+  "n_user_sparse": 4,
+  "n_user_array": 4,
+  "n_item_sparse": 13,
+  "n_item_array": 0,
+  "n_item_emb": 1,
+  "userdnn_in_features_expected": 288,
+  "itemdnn_in_features_expected": 480,
+  "userdnn_in_features_ckpt": 288,
+  "itemdnn_in_features_ckpt": 480
+ },
+ "model_instantiated_cpu": true,
+ "state_dict_loaded_strict": true,
+ "layer_table": [
+  {
+   "module": "user_emb",
+   "type": "Embedding",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 32059072,
+   "pct_of_total": 12.346809
+  },
+  {
+   "module": "item_emb",
+   "type": "Embedding",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 153060960,
+   "pct_of_total": 58.947883
+  },
+  {
+   "module": "sparse_emb.100",
+   "type": "Embedding",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 224,
+   "pct_of_total": 8.6e-05
+  },
+  {
+   "module": "sparse_emb.117",
+   "type": "Embedding",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 15936,
+   "pct_of_total": 0.006137
+  },
+  {
+   "module": "sparse_emb.118",
+   "type": "Embedding",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 45664,
+   "pct_of_total": 0.017586
+  },
+  {
+   "module": "sparse_emb.101",
+   "type": "Embedding",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 1664,
+   "pct_of_total": 0.000641
+  },
+  {
+   "module": "sparse_emb.102",
+   "type": "Embedding",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 2902720,
+   "pct_of_total": 1.117915
+  },
+  {
+   "module": "sparse_emb.119",
+   "type": "Embedding",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 134144,
+   "pct_of_total": 0.051662
+  },
+  {
+   "module": "sparse_emb.120",
+   "type": "Embedding",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 108576,
+   "pct_of_total": 0.041816
+  },
+  {
+   "module": "sparse_emb.114",
+   "type": "Embedding",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 672,
+   "pct_of_total": 0.000259
+  },
+  {
+   "module": "sparse_emb.112",
+   "type": "Embedding",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 992,
+   "pct_of_total": 0.000382
+  },
+  {
+   "module": "sparse_emb.121",
+   "type": "Embedding",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 68348544,
+   "pct_of_total": 26.322858
+  },
+  {
+   "module": "sparse_emb.115",
+   "type": "Embedding",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 22144,
+   "pct_of_total": 0.008528
+  },
+  {
+   "module": "sparse_emb.122",
+   "type": "Embedding",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 2909440,
+   "pct_of_total": 1.120503
+  },
+  {
+   "module": "sparse_emb.116",
+   "type": "Embedding",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 608,
+   "pct_of_total": 0.000234
+  },
+  {
+   "module": "sparse_emb.103",
+   "type": "Embedding",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 2784,
+   "pct_of_total": 0.001072
+  },
+  {
+   "module": "sparse_emb.104",
+   "type": "Embedding",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 96,
+   "pct_of_total": 3.7e-05
+  },
+  {
+   "module": "sparse_emb.105",
+   "type": "Embedding",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 256,
+   "pct_of_total": 9.9e-05
+  },
+  {
+   "module": "sparse_emb.109",
+   "type": "Embedding",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 128,
+   "pct_of_total": 4.9e-05
+  },
+  {
+   "module": "sparse_emb.106",
+   "type": "Embedding",
+   "out_shape": [
+    8,
+    101,
+    3,
+    32
+   ],
+   "params_direct": 480,
+   "pct_of_total": 0.000185
+  },
+  {
+   "module": "sparse_emb.107",
+   "type": "Embedding",
+   "out_shape": [
+    8,
+    101,
+    3,
+    32
+   ],
+   "params_direct": 640,
+   "pct_of_total": 0.000246
+  },
+  {
+   "module": "sparse_emb.108",
+   "type": "Embedding",
+   "out_shape": [
+    8,
+    101,
+    3,
+    32
+   ],
+   "params_direct": 160,
+   "pct_of_total": 6.2e-05
+  },
+  {
+   "module": "sparse_emb.110",
+   "type": "Embedding",
+   "out_shape": [
+    8,
+    101,
+    3,
+    32
+   ],
+   "params_direct": 96,
+   "pct_of_total": 3.7e-05
+  },
+  {
+   "module": "emb_transform.81",
+   "type": "Linear",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 1056,
+   "pct_of_total": 0.000407
+  },
+  {
+   "module": "itemdnn",
+   "type": "Linear",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 15392,
+   "pct_of_total": 0.005928
+  },
+  {
+   "module": "userdnn",
+   "type": "Linear",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 9248,
+   "pct_of_total": 0.003562
+  },
+  {
+   "module": "pos_emb",
+   "type": "Embedding",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 6496,
+   "pct_of_total": 0.002502
+  },
+  {
+   "module": "emb_dropout",
+   "type": "Dropout",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 0,
+   "pct_of_total": 0.0
+  },
+  {
+   "module": "attention_layers.0.q_linear",
+   "type": "Linear",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 1056,
+   "pct_of_total": 0.000407
+  },
+  {
+   "module": "attention_layers.0.k_linear",
+   "type": "Linear",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 1056,
+   "pct_of_total": 0.000407
+  },
+  {
+   "module": "attention_layers.0.v_linear",
+   "type": "Linear",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 1056,
+   "pct_of_total": 0.000407
+  },
+  {
+   "module": "attention_layers.0.out_linear",
+   "type": "Linear",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 1056,
+   "pct_of_total": 0.000407
+  },
+  {
+   "module": "attention_layers.0",
+   "type": "FlashMultiHeadAttention",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 0,
+   "pct_of_total": 0.0
+  },
+  {
+   "module": "attention_layernorms.0",
+   "type": "LayerNorm",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 64,
+   "pct_of_total": 2.5e-05
+  },
+  {
+   "module": "forward_layers.0.conv1",
+   "type": "Conv1d",
+   "out_shape": [
+    8,
+    32,
+    101
+   ],
+   "params_direct": 1056,
+   "pct_of_total": 0.000407
+  },
+  {
+   "module": "forward_layers.0.dropout1",
+   "type": "Dropout",
+   "out_shape": [
+    8,
+    32,
+    101
+   ],
+   "params_direct": 0,
+   "pct_of_total": 0.0
+  },
+  {
+   "module": "forward_layers.0.relu",
+   "type": "ReLU",
+   "out_shape": [
+    8,
+    32,
+    101
+   ],
+   "params_direct": 0,
+   "pct_of_total": 0.0
+  },
+  {
+   "module": "forward_layers.0.conv2",
+   "type": "Conv1d",
+   "out_shape": [
+    8,
+    32,
+    101
+   ],
+   "params_direct": 1056,
+   "pct_of_total": 0.000407
+  },
+  {
+   "module": "forward_layers.0.dropout2",
+   "type": "Dropout",
+   "out_shape": [
+    8,
+    32,
+    101
+   ],
+   "params_direct": 0,
+   "pct_of_total": 0.0
+  },
+  {
+   "module": "forward_layers.0",
+   "type": "PointWiseFeedForward",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 0,
+   "pct_of_total": 0.0
+  },
+  {
+   "module": "forward_layernorms.0",
+   "type": "LayerNorm",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 64,
+   "pct_of_total": 2.5e-05
+  },
+  {
+   "module": "last_layernorm",
+   "type": "LayerNorm",
+   "out_shape": [
+    8,
+    101,
+    32
+   ],
+   "params_direct": 64,
+   "pct_of_total": 2.5e-05
+  }
+ ],
+ "layer_table_source": "前向实测：register_forward_hook 在 CPU 假 batch B=8, L=101 上抓第一次输出的形状；params 为该模块直接参数（state_dict 同值）",
+ "dnn_input_shapes": {
+  "itemdnn": [
+   [
+    8,
+    101,
+    480
+   ]
+  ],
+  "userdnn": [
+   [
+    8,
+    101,
+    288
+   ]
+  ]
+ },
+ "sparse_emb_out_shapes": {
+  "sparse_emb.100": [
+   8,
+   101,
+   32
+  ],
+  "sparse_emb.117": [
+   8,
+   101,
+   32
+  ],
+  "sparse_emb.118": [
+   8,
+   101,
+   32
+  ],
+  "sparse_emb.101": [
+   8,
+   101,
+   32
+  ],
+  "sparse_emb.102": [
+   8,
+   101,
+   32
+  ],
+  "sparse_emb.119": [
+   8,
+   101,
+   32
+  ],
+  "sparse_emb.120": [
+   8,
+   101,
+   32
+  ],
+  "sparse_emb.114": [
+   8,
+   101,
+   32
+  ],
+  "sparse_emb.112": [
+   8,
+   101,
+   32
+  ],
+  "sparse_emb.121": [
+   8,
+   101,
+   32
+  ],
+  "sparse_emb.115": [
+   8,
+   101,
+   32
+  ],
+  "sparse_emb.122": [
+   8,
+   101,
+   32
+  ],
+  "sparse_emb.116": [
+   8,
+   101,
+   32
+  ],
+  "sparse_emb.103": [
+   8,
+   101,
+   32
+  ],
+  "sparse_emb.104": [
+   8,
+   101,
+   32
+  ],
+  "sparse_emb.105": [
+   8,
+   101,
+   32
+  ],
+  "sparse_emb.109": [
+   8,
+   101,
+   32
+  ],
+  "sparse_emb.106": [
+   8,
+   101,
+   3,
+   32
+  ],
+  "sparse_emb.107": [
+   8,
+   101,
+   3,
+   32
+  ],
+  "sparse_emb.108": [
+   8,
+   101,
+   3,
+   32
+  ],
+  "sparse_emb.110": [
+   8,
+   101,
+   3,
+   32
+  ]
+ },
+ "array_emb_note": "array 特征先 Embedding([B,L,A]) -> [B,L,A,32]，再 .sum(2) -> [B,L,32]；hook 抓到的是 sum 之前的 [B,L,A,32]",
+ "feat2emb_chain": {
+  "measured_with": "B=8, L=101, 1 个 user token 在末位；features = 13 item_sparse + 4 user_sparse + 4 user_array + 1 item_emb(81)",
+  "steps": {
+   "input_log_seqs": [
+    8,
+    101
+   ],
+   "input_mask": [
+    8,
+    101
+   ],
+   "per_feature_gather": "每个特征 [B,L] 的 index -> Embedding -> [B,L,32]",
+   "item_concat": "14 个 item 槽 × 32 + 1 个 mm 槽 × 32 = 480 -> itemdnn",
+   "user_concat": "4 user_sparse + 1 user_emb + 4 user_array = 9 槽 × 32 = 288 -> userdnn",
+   "sum": "[B,L,32] item + [B,L,32] user -> [B,L,32]",
+   "transformer": "1 层 1 头 hidden=32：attention + FFN，形状不变 [B,L,32]",
+   "final": "last_layernorm -> [B,L,32]；predict 取末位 -> [B,32]"
+  },
+  "modules": {
+   "item_emb": {
+    "out_shape": [
+     8,
+     101,
+     32
+    ],
+    "in_shape": [
+     [
+      8,
+      101
+     ]
+    ]
+   },
+   "user_emb": {
+    "out_shape": [
+     8,
+     101,
+     32
+    ],
+    "in_shape": [
+     [
+      8,
+      101
+     ]
+    ]
+   },
+   "pos_emb": {
+    "out_shape": [
+     8,
+     101,
+     32
+    ],
+    "in_shape": [
+     [
+      8,
+      101
+     ]
+    ]
+   },
+   "sparse_emb.121": {
+    "out_shape": [
+     8,
+     101,
+     32
+    ],
+    "in_shape": [
+     [
+      8,
+      101
+     ]
+    ]
+   },
+   "sparse_emb.106": {
+    "out_shape": [
+     8,
+     101,
+     3,
+     32
+    ],
+    "in_shape": [
+     [
+      8,
+      101,
+      3
+     ]
+    ]
+   },
+   "sparse_emb.103": {
+    "out_shape": [
+     8,
+     101,
+     32
+    ],
+    "in_shape": [
+     [
+      8,
+      101
+     ]
+    ]
+   },
+   "emb_transform.81": {
+    "out_shape": [
+     8,
+     101,
+     32
+    ],
+    "in_shape": [
+     [
+      8,
+      101,
+      32
+     ]
+    ]
+   },
+   "itemdnn": {
+    "out_shape": [
+     8,
+     101,
+     32
+    ],
+    "in_shape": [
+     [
+      8,
+      101,
+      480
+     ]
+    ]
+   },
+   "userdnn": {
+    "out_shape": [
+     8,
+     101,
+     32
+    ],
+    "in_shape": [
+     [
+      8,
+      101,
+      288
+     ]
+    ]
+   },
+   "attention_layers.0": {
+    "out_shape": [
+     8,
+     101,
+     32
+    ],
+    "in_shape": [
+     [
+      8,
+      101,
+      32
+     ],
+     [
+      8,
+      101,
+      32
+     ],
+     [
+      8,
+      101,
+      32
+     ]
+    ]
+   },
+   "forward_layers.0.conv1": {
+    "out_shape": [
+     8,
+     32,
+     101
+    ],
+    "in_shape": [
+     [
+      8,
+      32,
+      101
+     ]
+    ]
+   },
+   "last_layernorm": {
+    "out_shape": [
+     8,
+     101,
+     32
+    ],
+    "in_shape": [
+     [
+      8,
+      101,
+      32
+     ]
+    ]
+   }
+  }
+ },
+ "forward_timing_B8": {
+  "B": 8,
+  "runs_s": [
+   0.0148,
+   0.0149,
+   0.0149
+  ],
+  "note": "CPU, model.eval(), no_grad, warmup 1 次",
+  "mean_s": 0.0149,
+  "median_s": 0.0149,
+  "peak_rss_mb_process": 2590.8
+ },
+ "forward_timing_B2048": {
+  "B": 2048,
+  "batch_build_s": 20.13,
+  "runs_s": [
+   4.96,
+   4.879,
+   4.466
+  ],
+  "note": "CPU, model.eval(), no_grad；批大小与训练一致 batch_size=2048",
+  "mean_s": 4.768,
+  "median_s": 4.879,
+  "peak_rss_mb_process": 4768.8
+ },
+ "feat2emb_timing_B2048": {
+  "B": 2048,
+  "seq_include_user_runs_s": [
+   2.368,
+   2.416
+  ],
+  "pos_item_only_runs_s": [
+   1.19,
+   1.045
+  ],
+  "method": "单独调用 model.feat2emb（官方逐元素实现，未装表驱动版本），对应训练里每步 3 次 feat2emb（seq + pos + neg）",
+  "seq_include_user_mean_s": 2.392,
+  "pos_item_only_mean_s": 1.117,
+  "three_calls_estimate_s": 4.626
+ },
+ "flops_B8": {
+  "batch": 8,
+  "seq_len": 101,
+  "method": "torch.utils.flop_counter.FlopCounterMode 实测（只统计 matmul/bmm/conv，SDPA 内部两次大矩阵乘不在计数内）；SDPA 用实测形状解析补齐；点积为解析项",
+  "counter_flops": 104251392,
+  "counter_per_module_top": [
+   {
+    "module": "Global",
+    "flops": 104251392
+   },
+   {
+    "module": "BaselineModel",
+    "flops": 104251392
+   },
+   {
+    "module": "BaselineModel.itemdnn",
+    "flops": 74465280
+   },
+   {
+    "module": "BaselineModel.userdnn",
+    "flops": 14893056
+   },
+   {
+    "module": "BaselineModel.attention_layers.0",
+    "flops": 6619136
+   },
+   {
+    "module": "BaselineModel.emb_transform.81",
+    "flops": 4964352
+   },
+   {
+    "module": "BaselineModel.forward_layers.0",
+    "flops": 3309568
+   },
+   {
+    "module": "BaselineModel.attention_layers.0.q_linear",
+    "flops": 1654784
+   },
+   {
+    "module": "BaselineModel.attention_layers.0.k_linear",
+    "flops": 1654784
+   },
+   {
+    "module": "BaselineModel.attention_layers.0.v_linear",
+    "flops": 1654784
+   },
+   {
+    "module": "BaselineModel.attention_layers.0.out_linear",
+    "flops": 1654784
+   },
+   {
+    "module": "BaselineModel.forward_layers.0.conv1",
+    "flops": 1654784
+   },
+   {
+    "module": "BaselineModel.forward_layers.0.conv2",
+    "flops": 1654784
+   }
+  ],
+  "sdpa_analytic_flops": 10445824,
+  "sdpa_formula": "2 * 2 * B * heads * L * L * head_dim, heads=1, head_dim=32",
+  "dot_analytic_flops": 103424,
+  "total_flops": 114800640
+ },
+ "flops_B2048": {
+  "batch": 2048,
+  "seq_len": 101,
+  "method": "torch.utils.flop_counter.FlopCounterMode 实测（只统计 matmul/bmm/conv，SDPA 内部两次大矩阵乘不在计数内）；SDPA 用实测形状解析补齐；点积为解析项",
+  "counter_flops": 26688356352,
+  "counter_per_module_top": [
+   {
+    "module": "Global",
+    "flops": 26688356352
+   },
+   {
+    "module": "BaselineModel",
+    "flops": 26688356352
+   },
+   {
+    "module": "BaselineModel.itemdnn",
+    "flops": 19063111680
+   },
+   {
+    "module": "BaselineModel.userdnn",
+    "flops": 3812622336
+   },
+   {
+    "module": "BaselineModel.attention_layers.0",
+    "flops": 1694498816
+   },
+   {
+    "module": "BaselineModel.emb_transform.81",
+    "flops": 1270874112
+   },
+   {
+    "module": "BaselineModel.forward_layers.0",
+    "flops": 847249408
+   },
+   {
+    "module": "BaselineModel.attention_layers.0.q_linear",
+    "flops": 423624704
+   },
+   {
+    "module": "BaselineModel.attention_layers.0.k_linear",
+    "flops": 423624704
+   },
+   {
+    "module": "BaselineModel.attention_layers.0.v_linear",
+    "flops": 423624704
+   },
+   {
+    "module": "BaselineModel.attention_layers.0.out_linear",
+    "flops": 423624704
+   },
+   {
+    "module": "BaselineModel.forward_layers.0.conv1",
+    "flops": 423624704
+   },
+   {
+    "module": "BaselineModel.forward_layers.0.conv2",
+    "flops": 423624704
+   }
+  ],
+  "sdpa_analytic_flops": 2674130944,
+  "sdpa_formula": "2 * 2 * B * heads * L * L * head_dim, heads=1, head_dim=32",
+  "dot_analytic_flops": 26476544,
+  "total_flops": 29388963840
+ },
+ "flops_note": "counter_flops 是 FlopCounterMode 实测；SDPA 在 CPU 上走 composite 实现，计数器记 0，所以其两次大矩阵乘按实测形状公式补齐，标注为解析项。总 FLOPs = 实测 + 解析补齐。",
+ "torchinfo": {
+  "installed": true,
+  "ok": true,
+  "summary_head": "===================================================================================================================\nLayer (type:depth-idx)                   Input Shape               Output Shape              Param #\n===================================================================================================================\nBaselineModel                            [8, 101]                  [8, 101]                  --\n├─Embedding: 1-1                         [8, 101]                  [8, 101, 32]              32,059,072\n├─Embedding: 1-2                         [8, 101]                  [8, 101, 32]              153,060,960\n├─ModuleDict: 1-19                       --                        --                        (recursive)\n│    └─Embedding: 2-1                    [8, 101]                  [8, 101, 32]              224\n│    └─Embedding: 2-2                    [8, 101]                  [8, 101, 32]              15,936\n│    └─Embedding: 2-3                    [8, 101]                  [8, 101, 32]              45,664\n│    └─Embedding: 2-4                    [8, 101]                  [8, 101, 32]              1,664\n│    └─Embedding: 2-5                    [8, 101]                  [8, 101, 32]              2,902,720\n│    └─Embedding: 2-6                    [8, 101]                  [8, 101, 32]              134,144\n│    └─Embedding: 2-7                    [8, 101]                  [8, 101, 32]              108,576\n│    └─Embedding: 2-8                    [8, 101]                  [8, 101, 32]              672\n│    └─Embedding: 2-9                    [8, 101]                  [8, 101, 32]              992\n│    └─Embedding: 2-10                   [8, 101]                  [8, 101, 32]              68,348,544\n│    └─Embedding: 2-11                   [8, 101]                  [8, 101, 32]              22,144\n│    └─Embedding: 2-12                   [8, 101]                  [8, 101, 32]              2,909,440\n│    └─Embedding: 2-13                   [8, 101]                  [8, 101, 32]              608\n│    └─Embedding: 2-14                   [8, 101]                  [8, 101, 32]              2,784\n│    └─Embedding: 2-15                   [8, 101]                  [8, 101, 32]              96\n│    └─Embedding: 2-16                   [8, 101]                  [8, 101, 32]              256\n│    └─Embedding: 2-17                   [8, 101]                  [8, 101, 32]              128\n│    └─Embedding: 2-18                   [8, 101, 3]               [8, 101, 3, 32]           480\n│    └─Embedding: 2-19                   [8, 101, 3]               [8, 101, 3, 32]           640\n│    └─Embedding: 2-20                   [8, 101, 3]               [8, 101, 3, 32]           160\n│    └─Embedding: 2-21                   [8, 101, 3]               [8, 101, 3, 32]           96\n├─ModuleDict: 1-20                       --                        --                        (recursive)\n│    └─Linear: 2-22                      [8, 101, 32]              [8, 101, 32]              1,056\n├─Linear: 1-5                            [8, 101, 480]             [8, 101, 32]              15,392\n├─Linear: 1-6                            [8, 101, 288]             [8, 101, 32]              9,248\n├─Embedding: 1-7                         [8, 101]                  [8, 101, 32]              6,496\n├─Dropout: 1-8                           [8, 101, 32]              [8, 101, 32]              --\n├─ModuleList: 1-9                        --                        --                        --\n│    └─FlashMultiHeadAttention: 2-23     [8, 101, 32]              [8, 101, 32]              --\n│    │    └─Linear: 3-1                  [8, 101, 32]              [8, 101, 32]              1,056\n│    │    └─Linear: 3-2                  [8, 101, 32]              [8, 101, 32]              1,056\n│    │    └─Linear: 3-3                  [8, 101, 32]              [8, 101, 32]              1,056\n│    │    └─Linear: 3-4                  [8, 101, 32]              [8, 101, 32]              1,056\n├─ModuleList: 1-10                       --                        --                        --\n│    └─LayerNorm: 2-24                   [8, 101, 32]              [8, 101, 32]              64\n├─ModuleList: 1-11                       --                        --                        --\n│    └─PointWiseFeedForward: 2-25        [8, 101, 32]              [8, 101, 32]              --\n│    │    └─Conv1d: 3-5                  [8, 32, 101]              [8, 32, 101]              1,056\n│    │    └─Dropout: 3-6                 [8, 32, 101]              [8, 32, 101]              --\n│    │    └─ReLU: 3-7                    [8, 32, 101]              [8, 32, 101]              --\n│    │    └─Conv1d: 3-8                  [8, 32, 101]              [8, 32, 101]              1,056\n│    │    └─Dropout: 3-9                 [8, 32, 101]              [8, 32, 101]              --\n├─ModuleList: 1-12                       --                        --                        --\n│    └─LayerNorm: 2-26                   [8, 101, 32]              [8, 101, 32]              64\n├─LayerNorm: 1-13                        [8, 101, 32]              [8, 101, 32]              64\n├─Embedding: 1-14                        [8, 101]                  [8, 101, 32]              (recursive)\n├─ModuleDict: 1-19                       --                        --                        (recursive)\n│    └─Embedding: 2-27                   [8, 101]                  [8, 101, 32]              (recursive)\n│    └─Embedding: 2-28                   [8, 101]                  [8, 101, 32]              (recursive)\n│    └─Embedding: 2-29                   [8, 101]                  [8, 101, 32]              (recursive)\n│    └─Embedding: 2-30                   [8, 101]                  [8, 101, 32]              (recursive)\n│    └─Embedding: 2-31                   [8, 101]                  [8, 101, 32]              (recursive)\n│    └─Embedding: 2-32                   [8, 101]                  [8, 101, 32]              (recursive)\n│    └─Embedding: 2-33                   [8, 101]                  [8, 101, 32]              (recursive)\n│    └─Embedding: 2-34                   [8, 101]                  [8, 101, 32]              (recursive)\n│    └─Embedding: 2-35                   [8, 101]                  [8, 101, 32]              (recursive)\n│    └─Embedding: 2-36                   [8, 101]                  [8, 101, 32]              (recursive)\n│    └─Embedding: 2-37                   [8, 101]                  [8, 101, 32]              (recursive)\n│    └─Embedding: 2-38                   [8, 101]                  [8, 101, 32]              (recursive)\n│    └─Embedding: 2-39                   [8, 101]                  [8, 101, 32]              (recursive)\n├─ModuleDict: 1-20                       --                        --                        (recursive)\n│    └─Linear: 2-40                      [8, 101, 32]              [8, 101, 32]              (recursive)\n├─Linear: 1-17                           [8, 101, 480]             [8, 101, 32]              (recursive)\n├─Embedding: 1-18                        [8, 101]                  [8, 101, 32]              (recursive)\n├─ModuleDict: 1-19                       --                        --                        (recursive)\n│    └─Embedding: 2-41                   [8, 101]                  [8, 101, 32]              (recursive)\n│    └─Embedding: 2-42                   [8, 101]                  [8, 101, 32]              (recursive)\n│    └─Embedding: 2-43                   [8, 101]                  [8, 101, 32]              (recursive)\n│    └─Embedding: 2-44                   [8, 101]                  [8, 101, 32]              (recursive)\n│    └─Embedding: 2-45                   [8, 101]                  [8, 101, 32]              (recursive)\n│    └─Embedding: 2-46                   [8, 101]                  [8, 101, 32]              (recursive)\n│    └─Embedding: 2-47                   [8, 101]                  [8, 101, 32]              (recursive)\n│  ",
+  "total_params_line": [
+   "Total params: 259,654,720"
+  ]
+ },
+ "onnx": {
+  "attempted": true,
+  "ok": false,
+  "target": "/tmp/model_anatomy.onnx",
+  "file_created": false,
+  "netron": "没有文件可打开（导出失败）",
+  "attempts": [
+   {
+    "env": "训练解释器默认环境",
+    "error": "ModuleNotFoundError: No module named 'onnxscript'",
+    "explain": "torch 2.13 的 torch.onnx.export 走 dynamo/torch.export 路线，需要 onnxscript"
+   },
+   {
+    "env": "pip install --target /tmp/onnx_pkg onnxscript onnx 后重试",
+    "type": "TorchExportError",
+    "error": "Failed to export the model with torch.export. ... Exception summary <class 'TypeError'>: missing a required argument: 'mask'",
+    "trace_key": "torch/export/dynamic_shapes.py:738 _combine_args → inspect.signature.bind → TypeError",
+    "explain": "forward 的输入里有 list[list[dict]] 的逐 token 特征字典和 numpy 拼装，torch.export 无法把非张量输入绑定到签名；去掉 feat 后只剩 2 个位置参数，于是报缺 mask",
+    "log": "analysis/onnx_retry.log（A100 上；原始报错全文）"
+   },
+   {
+    "env": "torch.fx.symbolic_trace 兜底",
+    "type": "RuntimeError",
+    "error": "'len' is not supported in symbolic tracing by default. If you want this call to be recorded, please call torch.fx.wrap('len') at module scope",
+    "explain": "feat2emb 里的 Python 长度/循环控制流无法被 FX 记录"
+   }
+  ],
+  "conclusion": "没有产出 model.onnx。要导出必须先把 feat2emb 改成纯张量查表（训练侧的定长表实现已经是纯张量），再导出 encode + 打分图；这属于改实现，不在本次只读解剖范围。"
+ },
+ "memory": {
+  "after_import_mb": 580.7,
+  "after_ckpt_load_mb": 1571.0,
+  "after_model_build_mb": 2564.9,
+  "after_first_forward_B8_mb": 2588.6,
+  "after_batch2048_build_mb": 3579.4,
+  "final_mb": 4996.1
+ },
+ "elapsed_s": 78.2,
+ "gpu_util": {
+  "source": "nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader,nounits -lms 700（只读采样，不进入训练进程）",
+  "sampled_at": "2026-12-21 11:39 左右（full_opt5 续训进行中）",
+  "window_s": 21,
+  "interval_ms": 700,
+  "samples_per_gpu": 30,
+  "raw_counts": {
+   "0, 0, 32": 30,
+   "1, 0, 10369": 26,
+   "1, 37, 10369": 1,
+   "1, 45, 10369": 1,
+   "1, 51, 10369": 1,
+   "1, 53, 10369": 1
+  },
+  "gpu1": {
+   "memory_used_mib": 10369,
+   "zero_samples": 26,
+   "nonzero_samples": [
+    37,
+    45,
+    51,
+    53
+   ],
+   "mean_util_pct": 6.2,
+   "median_util_pct": 0,
+   "note": "4 个非零点出现在 21 秒窗口里，其余 26 个采样点都是 0%"
+  },
+  "gpu0": {
+   "memory_used_mib": 32,
+   "zero_samples": 30,
+   "mean_util_pct": 0,
+   "note": "GPU0 空闲"
+  }
+ },
+ "training_context": {
+  "source": "runs/full_opt4 的训练记录（RUN_NOTES.md §2、runs/full_opt4/logs/train_offline.log）",
+  "run": "full_opt4（best.pt 的来源，10 轮跑满）",
+  "batch_size": 2048,
+  "steps_per_epoch": 461,
+  "mean_step_s": 2.087,
+  "epoch_s": [
+   1064.8,
+   1181.5
+  ],
+  "total_elapsed_s": 11328.5,
+  "gpu_peak_mib": 7642,
+  "main_process_peak_rss_mb": 17493,
+  "note": "这些是训练侧已有记录，不是本次 CPU 解剖实测；本页只把它们当对照"
+ },
+ "recorded_feat2emb": {
+  "source": "code/train_offline.py:80-81 的 cProfile 注释（修改前的 4 步冒烟）",
+  "step_s": 5.6,
+  "feat2emb_s_per_step": 3.8,
+  "feat2emb_share_pct": 68,
+  "quote": "feat2emb 18.9s/5 步、feat2tensor 8628 次 16.7s，即每步约 3.8s（占 5.6s/step 的 ~68%）",
+  "note": "优化前的逐步耗时；优化后整步降到 2.087 s。本次在 CPU 上用官方逐个 dict 实现复测为 4.626 s/3 次调用（含训练并发竞争）"
+ }
+}

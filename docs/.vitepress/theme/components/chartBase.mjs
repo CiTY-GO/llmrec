@@ -3,7 +3,7 @@
  * 只注册本站用到的折线、漏斗、柱状与基础组件。
  */
 import * as echarts from 'echarts/core'
-import { BarChart, FunnelChart, LineChart } from 'echarts/charts'
+import { BarChart, FunnelChart, LineChart, TreemapChart } from 'echarts/charts'
 import {
   GridComponent,
   LegendComponent,
@@ -17,6 +17,7 @@ echarts.use([
   LineChart,
   BarChart,
   FunnelChart,
+  TreemapChart,
   GridComponent,
   TooltipComponent,
   LegendComponent,
