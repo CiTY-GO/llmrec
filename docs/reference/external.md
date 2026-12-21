@@ -17,16 +17,16 @@
 
 ## 资源表（按建议顺序）
 
-| 资源 | 链接 | 读它解决什么 | 建议顺序 |
-|---|---|---|---|
-| 小麦书 fun-rec（datawhalechina） | [github.com/datawhalechina/fun-rec](https://github.com/datawhalechina/fun-rec) | 级联架构 → 生成式范式的中文系统教材；第 4 章「生成式推荐基础 / 物品 Token 化」、第 7 章「OneRec 等端到端生成」 | 第 1 个读 |
-| torch-rechub 中文文档 | [github.com/datawhalechina/torch-rechub](https://github.com/datawhalechina/torch-rechub) | 有「TIGER 复现说明」和 RQVAE 模型页，讲清语义 ID 两阶段与 Trie 受限束搜索，带可运行代码 | 与本站第 1、2 章配套 |
-| 官方论文（TAAC2025） | [arxiv.org/abs/2604.04976](https://arxiv.org/abs/2604.04976) | 赛题、数据集构造、评测协议的一手定义 | 读数据集之前 |
-| 官方数据集卡 | [huggingface.co/datasets/TAAC2025/TencentGR-1M](https://huggingface.co/datasets/TAAC2025/TencentGR-1M) | 字段语义、规模、模态构成 | 与本站第 3 章配套 |
-| 官方 baseline 仓库 | [github.com/TencentAdvertisingAlgorithmCompetition/baseline_2025](https://github.com/TencentAdvertisingAlgorithmCompetition/baseline_2025) | 我们要复现的那份代码（commit `c4481fb`） | 与本站第 4 章配套 |
-| Snap GRID | [github.com/snap-research/GRID](https://github.com/snap-research/GRID) | 语义 ID 流水线的工业级参考实现（文本 embedding → SID → 生成） | 第 2 章延伸 |
-| RecBole | [github.com/RUCAIBox/RecBole](https://github.com/RUCAIBox/RecBole) | 94 个模型的统一实现与 benchmark，练手 / 对照用 | 需要时查 |
-| 生成式推荐综述（ACM RecSys tutorial） | [dl.acm.org/doi/pdf/10.1145/3701716.3715856](https://dl.acm.org/doi/pdf/10.1145/3701716.3715856) | 《Generative Recommendation Models: Progress and Directions》把 LLM 路线、语义 ID 路线、扩散路线一次看全 | 想选题时读 |
+| 资源（点名字进仓库/页面） | 读它解决什么 | 建议顺序 |
+|---|---|---|
+| [小麦书 fun-rec（datawhalechina）](https://github.com/datawhalechina/fun-rec) | 级联架构 → 生成式范式的中文系统教材；第 4 章「生成式推荐基础 / 物品 Token 化」、第 7 章「OneRec 等端到端生成」 | 第 1 个读 |
+| [torch-rechub 中文文档](https://github.com/datawhalechina/torch-rechub) | 有「TIGER 复现说明」和 RQVAE 模型页，讲清语义 ID 两阶段与 Trie 受限束搜索，带可运行代码 | 与本站第 1、2 章配套 |
+| [官方论文（TAAC2025）](https://arxiv.org/abs/2604.04976) | 赛题、数据集构造、评测协议的一手定义 | 读数据集之前 |
+| [官方数据集卡](https://huggingface.co/datasets/TAAC2025/TencentGR-1M) | 字段语义、规模、模态构成 | 与本站第 3 章配套 |
+| [官方 baseline 仓库](https://github.com/TencentAdvertisingAlgorithmCompetition/baseline_2025) | 我们要复现的那份代码（commit `c4481fb`） | 与本站第 4 章配套 |
+| [Snap GRID](https://github.com/snap-research/GRID) | 语义 ID 流水线的工业级参考实现（文本 embedding → SID → 生成） | 第 2 章延伸 |
+| [RecBole](https://github.com/RUCAIBox/RecBole) | 94 个模型的统一实现与 benchmark，练手 / 对照用 | 需要时查 |
+| [生成式推荐综述（ACM RecSys tutorial）](https://dl.acm.org/doi/pdf/10.1145/3701716.3715856) | 《Generative Recommendation Models: Progress and Directions》把 LLM 路线、语义 ID 路线、扩散路线一次看全 | 想选题时读 |
 
 > 表中判断是"读完值不值"的一句话结论，不是内容摘要。**本站不复制、不翻译这些材料正文**，
 > 也不维护镜像；链接失效时以各项目主页为准。

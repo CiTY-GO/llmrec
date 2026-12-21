@@ -161,6 +161,32 @@
   color: var(--vp-c-brand-1);
 }
 
+/* ------------------------------------------------------------------
+ * 表格：宽表兜底
+ *
+ * 目标：宽表在自己的容器里横向滚动，而不是把某一列压成「一字一行」。
+ * 触发过的情况：external 页 4 列资源表里有不可断的 URL，把其余列挤到 53px、
+ * 12 个字排成 10 行，右侧还被裁掉 175px。
+ *
+ * 这里显式给 block 宽度 + 放开换行；再让长链接/长代码允许断行，
+ * 避免一个不可断的字符串独占整列宽度。
+ * ------------------------------------------------------------------ */
+.vp-doc table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.vp-doc table th,
+.vp-doc table td {
+  white-space: normal;
+}
+
+.vp-doc table a,
+.vp-doc table code {
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 640px) {
   .llmrec-chart {
     height: 320px;
