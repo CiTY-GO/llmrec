@@ -39,6 +39,33 @@
   margin-left: 4px;
 }
 
+/* 曲线可见性开关：只看前 10 轮，方便与 10 轮版本对照 */
+.chart-toggle {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: pointer;
+  user-select: none;
+}
+
+.chart-toggle:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+.chart-toggle input[type='checkbox'] {
+  accent-color: var(--vp-c-brand-1);
+  cursor: pointer;
+  margin: 0;
+}
+
 .chart-btn {
   border: 1px solid var(--vp-c-divider);
   background: var(--vp-c-bg-soft);
@@ -192,6 +219,8 @@
 .vp-doc table th,
 .vp-doc table td {
   white-space: normal;
+  padding-left: 8px;
+  padding-right: 8px;
 }
 
 .vp-doc table a,

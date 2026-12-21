@@ -19,7 +19,7 @@ features:
     link: /guide/00-roadmap
     linkText: 进入路径
   - title: 实验结果
-    details: 10 轮 × 双口径的交互曲线、test 最佳轮、与公开水位的对照，以及为什么 strict 的上限就是覆盖率。
+    details: 20 轮 × 双口径的交互曲线（含 ep10 续训分界）、test 最佳轮、10 轮 vs 20 轮对照、与公开水位的距离，以及为什么 strict 的上限就是覆盖率。
     link: /guide/08-results
     linkText: 看结果
   - title: 术语表
@@ -47,20 +47,20 @@ features:
 
 <div class="progress-grid">
   <div class="progress-item">
-    <div class="progress-item__title">已完成 · 官方 baseline 跑满 10 轮</div>
-    <p>TencentGR-1M 上 10 轮双口径结果齐全，test 最佳轮 ep10：pool_only NDCG@10 = 0.017868。<code>docs/NOTES_official_1m.md</code> §8.3</p>
+    <div class="progress-item__title">已完成 · 官方 baseline 跑满 20 轮</div>
+    <p>TencentGR-1M 上 20 轮双口径结果齐全，test 最佳轮 ep19：pool_only NDCG@10 = <strong>0.018200</strong>、HR@10 = 0.038097；strict NDCG@10 = 0.014696、HR@10 = 0.030762。<code>docs/NOTES_official_1m.md</code> §8.6</p>
   </div>
   <div class="progress-item">
     <div class="progress-item__title">已完成 · 三处实现修复</div>
     <p>每轮恢复训练用户集、候选编码与训练侧对齐、候选按 <code>retrieval_id</code> 对齐，三项都有逐元素验收。</p>
   </div>
   <div class="progress-item">
-    <div class="progress-item__title">进行中 · 20 轮续训（runs/full_opt5）</div>
-    <p>在 A100 上继续跑，用来验证「10 轮仍未收敛」这个判断。本文写作时<strong>尚无结果</strong>，不写数字。</p>
+    <div class="progress-item__title">已收敛 · 差距在容量不在轮数</div>
+    <p>valid pool_only NDCG@10 从 ep13 起在 <strong>0.0187–0.0201</strong> 平台震荡；10 → 20 轮 test 只涨 <strong>+1.86%（+0.00033）</strong>，落在噪声带内。这套 1 层 1 头 hidden 32 的上限是 valid ≈ 0.0199 / test ≈ 0.0182，再续训也不会明显更高。</p>
   </div>
   <div class="progress-item">
     <div class="progress-item__title">待开 · 容量实验 / 语义 ID 生成</div>
-    <p>加深加宽属于改口径，要另开一组对照；RQ-VAE 目前只完成「造码」，码序列自回归生成未实现。</p>
+    <p>hidden 32→64、1→2 层等容量实验与特征工程属<strong>改口径</strong>，要单独立项、单独记录，不能与官方基线数字混排；RQ-VAE 目前只完成「造码」，码序列自回归生成未实现。</p>
   </div>
 </div>
 

@@ -1,7 +1,8 @@
 # 10 · 模型解剖：259.7M 参数都花在哪了
 
-这一页拆的是 **A100 上正在续训的那个官方 baseline**：`runs/full_opt4/ckpt/best.pt`
-（全量 10 轮跑满后的 best；20 轮续训 `runs/full_opt5` 正是接着它跑的）。
+这一页拆的是 **官方 baseline（10 轮 best 权重，20 轮续训即以它为起点）**：
+`runs/full_opt4/ckpt/best.pt`。20 轮续训 `runs/full_opt5` 已完成（best = ep19），
+但本页只解剖这个 ep10 权重，不引用续训结果。
 权重 1,038,633,137 字节 = 990.5 MiB。
 解剖全程在 CPU 上做，只读权重，没有碰 `runs/full_opt5`，也没有占用 GPU1。
 
@@ -206,7 +207,7 @@ CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=4 \
   解析项在 JSON 里有 `sdpa_analytic_flops` / `dot_analytic_flops` 字段，没有混进实测值里冒充。
 - **2.087 s/step 是训练侧记录**，不是本机复现；本机只测了 CPU 前向和 `feat2emb`，
   而且分析时 `full_opt5` 仍在跑，CPU 有竞争，测出来的时间偏慢。
-- **20 轮续训（`runs/full_opt5`）尚未结束**，本页不引用它的任何结果。
+- **20 轮续训（`runs/full_opt5`）已完成**；本页解剖的仍是 10 轮 best 权重，不引用它的任何结果。
 - **ONNX 没导出成功**：默认环境缺 `onnxscript`；装上后 `torch.export` 仍然因为
   `forward()` 要吃 `list[list[dict]]` 的逐 token 特征而失败（`TypeError: missing a required argument: 'mask'`），
   `torch.fx` 兜底也停在 `'len' is not supported in symbolic tracing`。

@@ -1,11 +1,12 @@
-﻿<script setup>
+<script setup>
 /**
- * 10 轮训练曲线（strict / pool_only 双口径，可切换指标）。
+ * 20 轮训练曲线（strict / pool_only 双口径，可切换指标）。
  *
- * 数据：docs/.vitepress/site-data/metrics.mjs → docs/NOTES_official_1m.md §8.2（valid 口径）
- * 交互：指标切换、悬停显示数值与 train_loss、跟随暗色主题、宽度自适应。
+ * 数据：docs/.vitepress/site-data/metrics.mjs → docs/NOTES_official_1m.md §8.6（valid 口径）
+ * 交互：指标切换、ep10 续训分界标注、只看前 10 轮的对照开关、悬停显示数值与 train_loss、
+ *       跟随暗色主题、宽度自适应。
  */
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useData } from 'vitepress'
 import { EPOCHS } from '../../site-data/metrics.mjs'
 import { echarts, PALETTE } from './chartBase.mjs'
@@ -13,6 +14,7 @@ import { echarts, PALETTE } from './chartBase.mjs'
 const { isDark } = useData()
 const host = ref(null)
 const metric = ref('ndcg10')
+const onlyFirstTen = ref(false)
 
 const METRICS = [
   { key: 'hr10', label: 'HR@10', digits: 4 },
@@ -22,6 +24,9 @@ const METRICS = [
 ]
 
 const REFERENCE = { thirdPartyNdcg: 0.0179 }
+const BOUNDARY_EP = 10
+
+const visibleEpochs = computed(() => (onlyFirstTen.value ? EPOCHS.slice(0, BOUNDARY_EP) : EPOCHS))
 
 let chart = null
 let resizeObs = null
@@ -36,13 +41,14 @@ function formatValue(v, meta) {
 function buildSeries(meta) {
   const colors = isDark.value ? PALETTE.dark : PALETTE.light
   const out = []
+  const rows = visibleEpochs.value
 
-  const raw = (kind) => EPOCHS.map((e) => (kind === 'strict' ? e.strict[meta.key] : e.pool[meta.key]))
+  const raw = (kind) => rows.map((e) => (kind === 'strict' ? e.strict[meta.key] : e.pool[meta.key]))
   const strictData = raw('strict')
   const poolData = raw('pool')
 
   if (strictData.some((v) => v !== null && v !== undefined)) {
-    out.push({
+    const strictSeries = {
       name: 'strict（库外入分母）',
       type: 'line',
       symbol: 'circle',
@@ -53,7 +59,23 @@ function buildSeries(meta) {
       areaStyle: { color: colors.strictSoft, opacity: isDark.value ? 0.55 : 0.7 },
       data: strictData,
       emphasis: { focus: 'series' },
-    })
+    }
+    if (!onlyFirstTen.value) {
+      strictSeries.markLine = {
+        silent: true,
+        symbol: 'none',
+        lineStyle: { color: colors.divider, type: 'dashed', width: 1.3 },
+        label: {
+          formatter: 'ep10 分界\n之后从该权重续训、优化器状态重置',
+          position: 'insideEndTop',
+          color: colors.textStrong,
+          fontSize: 10,
+          lineHeight: 14,
+        },
+        data: [{ xAxis: `ep${BOUNDARY_EP}` }],
+      }
+    }
+    out.push(strictSeries)
   }
 
   if (poolData.some((v) => v !== null && v !== undefined)) {
@@ -92,6 +114,7 @@ function buildOption() {
   const colors = isDark.value ? PALETTE.dark : PALETTE.light
   const meta = METRICS.find((m) => m.key === metric.value)
   const series = buildSeries(meta)
+  const rows = visibleEpochs.value
 
   return {
     animationDuration: 420,
@@ -115,7 +138,7 @@ function buildOption() {
         const list = Array.isArray(params) ? params : [params]
         if (!list.length) return ''
         const idx = list[0].dataIndex
-        const row = EPOCHS[idx]
+        const row = rows[idx]
         const head = `<b>ep${row.ep}</b>　<span style="opacity:.65">train_loss ${row.trainLoss}</span>`
         const body = list
           .map((p) => {
@@ -129,10 +152,10 @@ function buildOption() {
     xAxis: {
       type: 'category',
       boundaryGap: false,
-      data: EPOCHS.map((e) => `ep${e.ep}`),
+      data: rows.map((e) => `ep${e.ep}`),
       axisLine: { lineStyle: { color: colors.axis } },
       axisTick: { show: false },
-      axisLabel: { color: colors.text, fontSize: 11 },
+      axisLabel: { color: colors.text, fontSize: 11, interval: 0 },
     },
     yAxis: {
       type: 'value',
@@ -169,7 +192,7 @@ function selectMetric(key) {
 }
 
 onMounted(render)
-watch([metric, isDark], render)
+watch([metric, isDark, onlyFirstTen], render)
 onBeforeUnmount(() => {
   if (resizeObs) resizeObs.disconnect()
   if (chart) chart.dispose()
@@ -189,12 +212,19 @@ onBeforeUnmount(() => {
     >
       {{ m.label }}
     </button>
+    <label class="chart-toggle">
+      <input v-model="onlyFirstTen" type="checkbox" />
+      只看 10 轮内的部分（ep1–ep10）
+    </label>
     <span class="chart-toolbar__hint">点按钮切指标；悬停看每轮数值</span>
   </div>
   <div ref="host" class="llmrec-chart" />
   <p class="chart-caption">
-    数据来自 <code>docs/NOTES_official_1m.md</code> §8.2（<code>logs/full_opt4.log</code>，10 轮跑满，
-    11,328s）。这是 <strong>valid</strong> 上的每轮指标；最终 test 只在 ep10 评一次（§8.3）。
-    <template v-if="metric === 'medianRank'">strict 口径的逐轮 median_rank 笔记未记录，因此只画 pool_only；数值越低越好，坐标轴未反转。</template>
+    数据来自 <code>docs/NOTES_official_1m.md</code> §8.6（ep1–ep10 与 §8.2 逐行一致，
+    ep11–ep20 取自 <code>logs/full_opt5.log</code>）。这是 <strong>valid</strong> 上的每轮指标；
+    最终 test 只在最佳轮 ep19 评一次（§8.6）。10 轮 11,328s，续训 10 轮再花 11,571s。
+    <template v-if="onlyFirstTen">当前只显示 ep1–ep10；ep10 之后是从该权重续训、优化器状态重置。</template>
+    <template v-else>图中 ep10 处的竖直虚线是续训分界。</template>
+    <template v-if="metric === 'medianRank'">strict 与 pool_only 都画：strict 含库外哨兵，中位排名天然更高；数值越低越好，坐标轴未反转。</template>
   </p>
 </template>
