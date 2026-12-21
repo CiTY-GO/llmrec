@@ -213,3 +213,353 @@
     height: 400px;
   }
 }
+
+/* ------------------------------------------------------------------
+ * 模型解剖 · 3D 拆解图
+ *
+ * 颜色只从站点主题变量取，暗色模式自动跟着变；
+ * three 的材质颜色在组件里用 getComputedStyle 读同一批变量。
+ * ------------------------------------------------------------------ */
+.llmrec-3d {
+  --m3d-embedding: var(--vp-c-brand-1);
+  --m3d-matmul: var(--vp-c-warning-1);
+  --m3d-norm: var(--vp-c-purple-1);
+  --m3d-other: var(--vp-c-green-1);
+  --m3d-edge: var(--vp-c-text-3);
+  --m3d-highlight: var(--vp-c-brand-2);
+  margin: 14px 0 6px;
+}
+
+.m3d-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 0 0 10px;
+}
+
+.m3d-modes {
+  display: flex;
+  gap: 6px;
+}
+
+.m3d-slider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+  cursor: pointer;
+}
+
+.m3d-slider input[type='range'] {
+  width: 150px;
+  accent-color: var(--vp-c-brand-1);
+  cursor: pointer;
+}
+
+.m3d-slider__val {
+  min-width: 38px;
+  font-variant-numeric: tabular-nums;
+  color: var(--vp-c-text-1);
+}
+
+.m3d-stage {
+  position: relative;
+  width: 100%;
+  height: 540px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 34%, var(--vp-c-bg-soft), var(--vp-c-bg) 72%),
+    var(--vp-c-bg);
+  touch-action: none;
+}
+
+.m3d-canvas,
+.m3d-canvas canvas,
+.m3d-css2d {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.m3d-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.m3d-css2d {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* CSS2DRenderer 生成的标签：字号 / 颜色 / 背景全部跟主题走 */
+.m3d-label {
+  pointer-events: auto;
+  cursor: pointer;
+  max-width: 268px;
+  padding: 2px 7px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg-elv);
+  color: var(--vp-c-text-1);
+  font-size: 10px;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.m3d-label:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+.m3d-tip {
+  position: absolute;
+  z-index: 6;
+  width: 288px;
+  max-width: calc(100% - 24px);
+  max-height: calc(100% - 24px);
+  overflow: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg-elv);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--vp-c-text-2);
+  pointer-events: none;
+}
+
+.m3d-tip__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.m3d-tip__title {
+  color: var(--vp-c-text-1);
+  font-weight: 600;
+  font-size: 12.5px;
+}
+
+.m3d-tip__pin {
+  flex: none;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  font-size: 10px;
+}
+
+.m3d-tip__row {
+  display: flex;
+  gap: 7px;
+  align-items: baseline;
+}
+
+.m3d-tip__row > span:first-child {
+  flex: none;
+  width: 46px;
+  color: var(--vp-c-text-3);
+  font-size: 11px;
+}
+
+.m3d-tip__row b {
+  color: var(--vp-c-text-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.m3d-tip__pct {
+  color: var(--vp-c-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.m3d-tip__mods {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--vp-c-divider);
+}
+
+.m3d-tip__mod {
+  margin-bottom: 8px;
+  font-size: 11px;
+}
+
+.m3d-tip__mod:last-child {
+  margin-bottom: 0;
+}
+
+.m3d-tip__mod b {
+  color: var(--vp-c-text-1);
+}
+
+.m3d-tip__mod-shape {
+  color: var(--vp-c-text-3);
+}
+
+.m3d-tip__source {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--vp-c-divider);
+  color: var(--vp-c-text-3);
+  font-size: 10px;
+}
+
+.m3d-note {
+  margin: 8px 0 4px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+}
+
+.m3d-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 4px 0 2px;
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+}
+
+.m3d-legend__item::before {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 2px;
+  background: var(--m3d-other);
+  content: '';
+  vertical-align: -1px;
+}
+
+.m3d-legend__item--embedding::before {
+  background: var(--m3d-embedding);
+}
+
+.m3d-legend__item--matmul::before {
+  background: var(--m3d-matmul);
+}
+
+.m3d-legend__item--norm::before {
+  background: var(--m3d-norm);
+}
+
+.m3d-legend__item--other::before {
+  background: var(--m3d-other);
+}
+
+.m3d-legend__hint {
+  margin-left: auto;
+  color: var(--vp-c-text-3);
+  font-size: 11px;
+}
+
+.m3d-footnote {
+  margin: 6px 0 14px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--vp-c-text-3);
+}
+
+.m3d-footnote code {
+  font-size: 10.5px;
+}
+
+.m3d-loading,
+.m3d-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 18px;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+}
+
+.m3d-fallback__msg {
+  margin: 0;
+  color: var(--vp-c-warning-1);
+}
+
+.m3d-fallback__svg {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+}
+
+.m3d-svg-title {
+  fill: var(--vp-c-text-2);
+  font-size: 12px;
+}
+
+.m3d-svg-label {
+  fill: var(--vp-c-text-1);
+  font-size: 12px;
+}
+
+.m3d-svg-sub {
+  fill: var(--vp-c-text-3);
+  font-size: 11px;
+}
+
+.m3d-svg-embedding {
+  fill: var(--m3d-embedding);
+}
+
+.m3d-svg-matmul {
+  fill: var(--m3d-matmul);
+}
+
+.m3d-svg-norm {
+  fill: var(--m3d-norm);
+}
+
+.m3d-svg-other {
+  fill: var(--m3d-other);
+}
+
+.m3d-svg-arrow {
+  stroke: var(--m3d-other);
+  stroke-width: 2;
+}
+
+@media (max-width: 640px) {
+  .m3d-stage {
+    height: 360px;
+  }
+
+  .m3d-slider input[type='range'] {
+    width: 116px;
+  }
+
+  .m3d-label {
+    max-width: 44vw;
+    font-size: 9px;
+    white-space: normal;
+  }
+
+  .m3d-legend__hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m3d-label {
+    transition: none;
+  }
+}

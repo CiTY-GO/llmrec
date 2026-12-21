@@ -14,5 +14,8 @@
     "markdown-it-mathjax3": "^4.3.2",
     "mermaid": "^11.4.1",
     "vitepress": "^1.6.4"
+  },
+  "dependencies": {
+    "three": "0.170.0"
   }
 }
