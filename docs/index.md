@@ -1,0 +1,62 @@
+---
+layout: home
+
+hero:
+  name: LLMRec 学习站
+  text: 从序列召回到语义 ID 生成
+  tagline: 一条能按顺序读下去的学习路径，加上可交互的实验结果。内容全部取自 CiTY-GO/llmrec 的 README、docs/NOTES_*.md 与代码本身——每个数字都能指回出处。
+  actions:
+    - theme: brand
+      text: 从路线图开始
+      link: /guide/00-roadmap
+    - theme: alt
+      text: 直接看实验结果
+      link: /guide/08-results
+
+features:
+  - title: 学习路径
+    details: 10 章，从召回/粗排/精排的基础概念，走到 660,000 候选池上的双口径评测；每章都有验收清单。
+    link: /guide/00-roadmap
+    linkText: 进入路径
+  - title: 实验结果
+    details: 10 轮 × 双口径的交互曲线、test 最佳轮、与公开水位的对照，以及为什么 strict 的上限就是覆盖率。
+    link: /guide/08-results
+    linkText: 看结果
+  - title: 术语表
+    details: HR@K / NDCG@K / Score / coverage / strict / pool_only / SID / RQ-VAE / InfoNCE / COW 等术语速查。
+    link: /reference/glossary
+    linkText: 查术语
+---
+
+## 当前进度
+
+<div class="progress-grid">
+  <div class="progress-item">
+    <div class="progress-item__title">已完成 · 官方 baseline 跑满 10 轮</div>
+    <p>TencentGR-1M 上 10 轮双口径结果齐全，test 最佳轮 ep10：pool_only NDCG@10 = 0.017868。<code>docs/NOTES_official_1m.md</code> §8.3</p>
+  </div>
+  <div class="progress-item">
+    <div class="progress-item__title">已完成 · 三处实现修复</div>
+    <p>每轮恢复训练用户集、候选编码与训练侧对齐、候选按 <code>retrieval_id</code> 对齐，三项都有逐元素验收。</p>
+  </div>
+  <div class="progress-item">
+    <div class="progress-item__title">进行中 · 20 轮续训（runs/full_opt5）</div>
+    <p>在 A100 上继续跑，用来验证「10 轮仍未收敛」这个判断。本文写作时<strong>尚无结果</strong>，不写数字。</p>
+  </div>
+  <div class="progress-item">
+    <div class="progress-item__title">待开 · 容量实验 / 语义 ID 生成</div>
+    <p>加深加宽属于改口径，要另开一组对照；RQ-VAE 目前只完成「造码」，码序列自回归生成未实现。</p>
+  </div>
+</div>
+
+## 怎么用这个站
+
+- **第一次来**：读 [00 学习路线图](/guide/00-roadmap)，按四阶段走，每章末尾的验收清单能自查。
+- **只想看数字**：[08 实验结果与水位](/guide/08-results) —— 记得先看口径，strict 与 pool_only 不是同一件事。
+- **卡在某个 bug 上**：[07 排查手册](/guide/07-debug-playbook) 的五个坑几乎覆盖了「指标看起来还行但其实什么都没学到」的全部常见原因。
+- **要复现**：[常用命令速查](/reference/commands)。
+
+## 两条边界，先说清楚
+
+1. 本站所有笔记类内容（`docs/NOTES_fixes.md`、`docs/NOTES_official_1m.md`）保持原文不动，站点只做入口说明，原文在 [原始记录](/notes/) 里可直接读。
+2. 仓库自研实现（1k 样本、Recall@K）与官方 baseline（1M、HR@10/NDCG@10）的**数据、模型、候选池、指标定义全都不同，数字不可互比**。这句话在 README 第 5 节和笔记第 1 节各写了一遍。

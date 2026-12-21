@@ -1,0 +1,171 @@
+/* LLMRec 学习站：只做局部微调，字体一律用系统栈（不引外部字体）。 */
+
+.llmrec-chart {
+  width: 100%;
+  height: 380px;
+  margin: 8px 0 4px;
+}
+
+.llmrec-chart--small {
+  width: 100%;
+  height: 340px;
+  margin: 8px 0 4px;
+}
+
+/* 图表工具条：指标 / 口径切换 */
+.chart-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 12px 0 4px;
+}
+
+.chart-toolbar__hint {
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+  margin-left: 4px;
+}
+
+.chart-btn {
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.chart-btn:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+.chart-btn.is-active {
+  background: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+  color: #fff;
+}
+
+.chart-caption {
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+  margin: 2px 0 18px;
+  line-height: 1.7;
+}
+
+.chart-caption code {
+  font-size: 12px;
+}
+
+/* 口径对照卡片 */
+.caliber-card {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  padding: 4px 16px 14px;
+  margin: 16px 0;
+  background: var(--vp-c-bg-soft);
+}
+
+.caliber-card h4 {
+  margin: 14px 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.caliber-desc {
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+  margin: 6px 0 12px;
+}
+
+.caliber-identity {
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+  background: var(--vp-c-bg);
+  border: 1px dashed var(--vp-c-divider);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 12px 0 2px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.caliber-identity.is-ok {
+  border-color: var(--vp-c-brand-1);
+}
+
+.caliber-identity.is-bad {
+  border-color: var(--vp-c-danger-1, #e5484d);
+}
+
+/* Mermaid */
+.mermaid-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 20px;
+  padding: 6px 0;
+}
+
+.mermaid-wrap svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.mermaid-error {
+  border: 1px solid var(--vp-c-danger-1, #e5484d);
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13px;
+  color: var(--vp-c-danger-1, #e5484d);
+  margin: 16px 0;
+  overflow-x: auto;
+}
+
+/* 进度块 */
+.progress-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 16px 0 8px;
+}
+
+.progress-item {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  padding: 14px 16px;
+  background: var(--vp-c-bg-soft);
+}
+
+.progress-item__title {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.progress-item p {
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* 表格里的强调 */
+.metric-ours {
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+}
+
+@media (max-width: 640px) {
+  .llmrec-chart {
+    height: 320px;
+  }
+  .llmrec-chart--small {
+    height: 300px;
+  }
+}

@@ -92,3 +92,8 @@ id_ed25519*
 credentials*
 *.token
 token.txt
+
+# ---------- 学习网站（VitePress） ----------
+node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
